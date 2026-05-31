@@ -37,9 +37,9 @@ The subject requirements can be found in `subject.txt` (also originally availabl
 ```
 .
 ├── code/                          Smart contract source code
-├── deployment/                    Deployment instructions and scripts
-├── documentation/                 Project documentation (whitepaper, etc.)
-├── mint/                          Files necessary for minting the NFT
+├── deployment/                    Deployment guide (Remix, Sepolia)
+├── documentation/                 Design decisions, security, evaluation, IPFS guide
+├── mint/                          Metadata template and minting instructions
 ├── subject.txt                    Subject plain-text extract
 └── tokenizart.en.subject.pdf      Original subject PDF
 ```
@@ -61,7 +61,11 @@ The subject requirements can be found in `subject.txt` (also originally availabl
 
 ## Documentation
 
-- [Project Overview](documentation/README.md) *(TBD)*
+- [Design Decisions](documentation/design-decisions.md) — Why ERC-721, OpenZeppelin, IPFS, Remix, etc.
+- [Architecture Overview](documentation/architecture.md) — Smart contract structure and off-chain components.
+- [Security Considerations](documentation/security.md) — Ownership, access control, and risk mitigations.
+- [IPFS Setup Guide](documentation/ipfs-setup.md) — Step-by-step to upload image & metadata to IPFS.
+- [Evaluation Guide](documentation/evaluation.md) — Walkthrough for peer-evaluation.
 
 ## Deployed Contracts (testnet)
 
