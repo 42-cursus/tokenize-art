@@ -5,6 +5,7 @@
 ![BNB Chain](https://img.shields.io/badge/BNB%20Chain-F3BA2F?style=for-the-badge&logo=binance&logoColor=black)
 
 ![Solidity](https://img.shields.io/badge/Solidity-363636?style=for-the-badge&logo=solidity&logoColor=white)
+![OpenZeppelin](https://img.shields.io/badge/OpenZeppelin-4E5EE4?style=for-the-badge&logo=openzeppelin&logoColor=white)
 
 > 42 School project: Create, deploy, and mint your own custom Non-Fungible Token (NFT) on the blockchain.
 
@@ -25,6 +26,7 @@ The subject requirements can be found in `subject.txt` (also originally availabl
 | Component        | Technology             |
 | ---------------- | ---------------------- |
 | **Language**     | Solidity               |
+| **Libraries**    | OpenZeppelin Contracts |
 | **Standard**     | ERC-721 / BEP-721      |
 | **Target chain** | BSC Testnet / Sepolia  |
 | **Storage**      | IPFS                   |
