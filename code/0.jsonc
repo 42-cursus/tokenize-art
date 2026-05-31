@@ -1,0 +1,10 @@
+{
+  "name": "42 Lyon",
+  "description": "An NFT representing the 42 Lyon campus.",
+  "image": "ipfs://imageCID_Lyon/42-lyon.png",
+  "attributes": [
+    { "trait_type": "Campus", "value": "Lyon" },
+    { "trait_type": "School", "value": "42" },
+    { "trait_type": "Artist", "value": "your_login" },
+  ],
+}
