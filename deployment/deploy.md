@@ -1,0 +1,4 @@
+- Network: Sepolia (RPC URL, chain ID).
+- How to compile and deploy Campuses in Remix.
+- Where to put initialOwner.
+- Contract address after deployment.
