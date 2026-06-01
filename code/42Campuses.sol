@@ -5,12 +5,8 @@ import {Ownable} from "@openzeppelin/contracts/access/Ownable.sol";
 import {ERC721} from "@openzeppelin/contracts/token/ERC721/ERC721.sol";
 import {ERC721URIStorage} from "@openzeppelin/contracts/token/ERC721/extensions/ERC721URIStorage.sol";
 
-/// @title 42Campuses
-/// @notice ERC-721 NFT contract for the 42 TokenizeArt project.
-///         Each token represents a unique campus-themed NFT with
-///         off-chain metadata stored on IPFS.
-/// @dev    Uses OpenZeppelin's ERC721URIStorage for per-token metadata URIs
-///         and Ownable for access control.
+/// @title 42Campuses - ERC-721 NFT contract for the 42 TokenizeArt project.
+/// @notice Each token represents a unique campus-themed NFT
 contract Campuses is ERC721, ERC721URIStorage, Ownable {
     /// @notice Internal counter for the next token ID.
     /// @dev    Starts at 0 and increments on each mint.
