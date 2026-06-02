@@ -28,6 +28,7 @@ contract Campuses is ERC721, ERC721URIStorage, Ownable {
         address to,
         string memory uri
     ) public onlyOwner returns (uint256) {
+        require(bytes(uri).length > 0, "URI empty");
         uint256 tokenId = _nextTokenId++;
         _safeMint(to, tokenId);
         _setTokenURI(tokenId, uri);
