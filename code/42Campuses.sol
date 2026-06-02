@@ -88,6 +88,11 @@ contract Campuses is ERC721, ERC721URIStorage, Ownable {
         return tokenId == ONCHAIN_TOKEN_ID;
     }
 
+    /// @notice Returns whether the special on-chain NFT has already been minted.
+    function onChainMinted() public view returns (bool) {
+        return _onChainMinted;
+    }
+
     /// @notice Returns the next token ID that will be used for IPFS-backed mints.
     function currentTokenId() public view returns (uint256) {
         return _nextTokenId;
