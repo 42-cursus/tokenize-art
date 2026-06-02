@@ -5,7 +5,7 @@ import {Ownable} from "@openzeppelin/contracts/access/Ownable.sol";
 import {ERC721} from "@openzeppelin/contracts/token/ERC721/ERC721.sol";
 import {ERC721URIStorage} from "@openzeppelin/contracts/token/ERC721/extensions/ERC721URIStorage.sol";
 
-/// @title 42Campuses - ERC-721 NFT contract for the 42 TokenizeArt project.
+/// @title 42Campuses - ERC-721 NFT contract for the 42-Tokenize-Art project.
 /// @notice Each token represents a unique campus-themed NFT
 contract Campuses is ERC721, ERC721URIStorage, Ownable {
     /// @notice Internal counter for the next token ID.
@@ -19,7 +19,6 @@ contract Campuses is ERC721, ERC721URIStorage, Ownable {
     event NFTMinted(uint256 indexed tokenId, address indexed to, string uri);
 
     /// @notice Initializes the contract with a name, symbol, and owner.
-    /// @param  initialOwner  The address granted initial ownership via Ownable.
     constructor(
         address initialOwner
     ) ERC721("42Campuses", "42CS") Ownable(initialOwner) {}
@@ -51,9 +50,8 @@ contract Campuses is ERC721, ERC721URIStorage, Ownable {
         return super.tokenURI(tokenId);
     }
 
-    /// @notice Returns the current highest token ID minted so far.
-    /// @dev    Useful for frontends and evaluations to know the supply.
     /// @return The next token ID to be assigned (total minted count).
+    /// @dev    Useful for frontends and evaluations to know the supply.
     function currentTokenId() public view returns (uint256) {
         return _nextTokenId;
     }
