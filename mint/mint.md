@@ -1,8 +1,60 @@
-Steps:
-1. Upload image(s) to IPFS.
-2. Create JSON metadata with your login and “42” in the name.
-3. Upload JSON to IPFS.
-4. Call safeMint in Remix:
-  to = <your address>
-  uri = "ipfs://<metadataCID>/lyon.json"
-5. Check ownerOf(0) and tokenURI(0)
+# Minting Guide
+
+## Overview
+
+This contract supports two types of mints:
+1. **On-chain NFT** (token 0): Fully embedded in the contract. Can only be minted once.
+2. **IPFS-backed NFTs** (token 1+): Metadata stored on IPFS via [Pinata](https://app.pinata.cloud/ipfs/files).
+
+---
+
+## Step 1 — Mint the On-Chain World NFT
+
+Function: `mintOnChain(address to)`
+
+1. In Remix, expand the deployed `Campuses` contract.
+2. Expand the `mintOnChain` function.
+3. Set `to` to the recipient address (your wallet).
+4. Click **transact** and confirm in MetaMask.
+
+Expected result:
+- Token ID `0` is minted.
+- Event `OnChainNFTMinted(0, <your-address>)` is emitted.
+- `ownerOf(0)` returns your address.
+- `tokenURI(0)` returns a `data:application/json;base64,...` URI containing the on-chain metadata and image.
+
+---
+
+## Step 2 — Mint IPFS-Backed Campus NFTs
+
+Function: `safeMint(address to, string memory uri)`
+
+1. Upload your campus image to IPFS via [Pinata](https://app.pinata.cloud/ipfs/files).
+2. Create a `metadata.json` with name, description, image CID, and attributes (artist = `croy`).
+3. Upload the metadata JSON to IPFS via Pinata.
+4. In Remix, expand the `safeMint` function.
+5. Set `to` to the recipient address.
+6. Set `uri` to `ipfs://<metadata-cid>` (or `ipfs://<metadata-cid>/filename.json`).
+7. Click **transact** and confirm in MetaMask.
+
+Expected result:
+- Token ID increments from 1, 2, 3...
+- Event `NFTMinted(tokenId, <your-address>, uri)` is emitted.
+- `ownerOf(tokenId)` returns your address.
+- `tokenURI(tokenId)` returns the IPFS URI you provided.
+
+---
+
+## Token ID Map
+
+| Token ID | Type | Name | Storage |
+|----------|------|------|---------|
+| 0 | On-chain | 42 Campuses World | Contract (base64) |
+| 1 | IPFS | 42 Lyon Campus | IPFS |
+| 2 | IPFS | 42 Marseille Campus | IPFS |
+
+---
+
+## Security Note
+
+Both mint functions are protected by `onlyOwner`. Only the contract owner can mint.
