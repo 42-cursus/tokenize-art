@@ -50,6 +50,20 @@ contract Campuses is ERC721, ERC721URIStorage, Ownable {
         return super.tokenURI(tokenId);
     }
 
+    /// @notice Returns the metadata URI for a given token ID.
+    /// @dev    Required override resolving the diamond inheritance between
+    ///         ERC721 and ERC721URIStorage.
+    /// @param  tokenId  The ID of the token.
+    /// @return The token's metadata URI string.
+    function tokenURI(
+        uint256 tokenId
+    ) public view override(ERC721, ERC721URIStorage) returns (string memory) {
+        if (tokenId == ONCHAIN_TOKEN_ID) {
+            return _onchainTokenURI(); // _ is a convention for internal functions
+        }
+        return super.tokenURI(tokenId); // IPFS path
+    }
+
     /// @return The next token ID to be assigned (total minted count).
     /// @dev    Useful for frontends and evaluations to know the supply.
     function currentTokenId() public view returns (uint256) {
