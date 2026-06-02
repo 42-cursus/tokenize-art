@@ -11,7 +11,7 @@ import {Base64} from "@openzeppelin/contracts/utils/Base64.sol";
 contract Campuses is ERC721, ERC721URIStorage, Ownable {
     uint256 private _nextTokenId;
 
-    uint256 public constant ONCHAIN_TOKEN_ID = 0;
+    uint256 private constant ONCHAIN_TOKEN_ID = 0;
     bool private _onChainMinted;
 
     event NFTMinted(uint256 indexed tokenId, address indexed to, string uri);
