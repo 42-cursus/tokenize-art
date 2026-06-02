@@ -9,6 +9,32 @@
 - **Token 0**: "42 Campuses World" — a global on-chain NFT representing all 42 campuses together.
 - **Token 1+**: Individual campus NFTs (Lyon, Marseille, etc.) with metadata stored on IPFS.
 
+```mermaid
+flowchart LR
+    subgraph OnChain [On-Chain]
+        T0[Token 0<br/>42 Campuses World] --> IMG[Base64 PNG]
+        T0 --> JSON[Base64 JSON metadata]
+    end
+
+    subgraph IPFS [IPFS via Pinata]
+        T1[Token 1+<br/>Campus NFTs] --> CID1[Image CID]
+        T1 --> CID2[Metadata CID]
+    end
+
+    Contract[42Campuses.sol] --> OnChain
+    Contract --> IPFS
+
+    style OnChain fill:#e8f5e9,color:#212121,stroke:#2e7d32
+    style IPFS fill:#e3f2fd,color:#212121,stroke:#1565c0
+    style Contract fill:#fffde7,color:#212121,stroke:#f57f17
+    style T0 fill:#e8f5e9,color:#212121,stroke:#2e7d32
+    style IMG fill:#e8f5e9,color:#212121,stroke:#2e7d32
+    style JSON fill:#e8f5e9,color:#212121,stroke:#2e7d32
+    style T1 fill:#e3f2fd,color:#212121,stroke:#1565c0
+    style CID1 fill:#e3f2fd,color:#212121,stroke:#1565c0
+    style CID2 fill:#e3f2fd,color:#212121,stroke:#1565c0
+```
+
 ## Mandatory part checklist
 
 | Requirement | Status | How it is met |

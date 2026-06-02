@@ -6,6 +6,22 @@ This contract supports two types of mints:
 1. **On-chain NFT** (token 0): Fully embedded in the contract. Can only be minted once.
 2. **IPFS-backed NFTs** (token 1+): Metadata stored on IPFS via [Pinata](https://app.pinata.cloud/ipfs/files).
 
+```mermaid
+flowchart TD
+    D[Deployer] --> T{Mint type?}
+    T -->|On-chain| M0[mintOnChain(to)]
+    T -->|IPFS| M1[safeMint(to, ipfs://...)]
+    M0 --> T0[Token 0<br/>42 Campuses World<br/>base64 in contract]
+    M1 --> T1[Token 1+<br/>Campus NFTs<br/>IPFS metadata]
+
+    style D fill:#f5f5f5,color:#212121,stroke:#424242
+    style T fill:#fffde7,color:#212121,stroke:#f57f17
+    style M0 fill:#e8f5e9,color:#212121,stroke:#2e7d32
+    style M1 fill:#e3f2fd,color:#212121,stroke:#1565c0
+    style T0 fill:#e8f5e9,color:#212121,stroke:#2e7d32
+    style T1 fill:#e3f2fd,color:#212121,stroke:#1565c0
+```
+
 ---
 
 ## Step 1 — Mint the On-Chain World NFT

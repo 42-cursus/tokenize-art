@@ -2,6 +2,24 @@
 
 To mint your TokenizeArt NFT, you must store your image and metadata on a decentralized storage network. We will use IPFS (InterPlanetary File System) via [Pinata](https://app.pinata.cloud/ipfs/files).
 
+```mermaid
+flowchart LR
+    IMG[Design Image<br/>contains 42] --> UP1[Upload to Pinata]
+    UP1 --> CID1[Image CID]
+    CID1 --> META[Create metadata.json<br/>name, artist, image CID]
+    META --> UP2[Upload to Pinata]
+    UP2 --> CID2[Metadata CID]
+    CID2 --> MINT[Mint safeMint(to, ipfs://CID2)]
+
+    style IMG fill:#f5f5f5,color:#212121,stroke:#424242
+    style UP1 fill:#fff3e0,color:#212121,stroke:#e65100
+    style UP2 fill:#fff3e0,color:#212121,stroke:#e65100
+    style CID1 fill:#fffde7,color:#212121,stroke:#f57f17
+    style CID2 fill:#fffde7,color:#212121,stroke:#f57f17
+    style META fill:#e3f2fd,color:#212121,stroke:#1565c0
+    style MINT fill:#fff3e0,color:#212121,stroke:#e65100
+```
+
 ## 1. Prepare your Image
 
 1. Ensure your image clearly displays the number **42**.
