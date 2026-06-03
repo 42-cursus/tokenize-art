@@ -1,81 +1,82 @@
-# Evaluation Guide
+# Evaluation Documentation
 
-This document describes the exact steps to demonstrate the TokenizeArt project during peer evaluation.
+## 1-Minute Pitch
 
-## 1. Verify the Contract on Explorer
+> This is an ERC-721 NFT collection deployed on Ethereum Sepolia. Token 0 is fully on-chain — both the image and metadata are base64-encoded in the contract itself, no external storage needed. Tokens 1+ are campus NFTs with images and metadata pinned to IPFS via Pinata. Everything uses OpenZeppelin audited contracts for security. The contract is verified on Blockscout and all minting is restricted to the owner.
 
-Open the deployed contract on Blockscout Sepolia:
-- Check that the **contract source code is verified** (the Solidity code should be visible).
-- Confirm the contract name is `Campuses`, the compiler version is `^0.8.27`, and the license is `MIT`.
+## Network
 
-## 2. Demonstrate Ownership & Access Control
+| Property | Value                                                             |
+| -------- | ----------------------------------------------------------------- |
+| Network  | Ethereum Sepolia testnet                                          |
+| Chain ID | 11155111                                                          |
+| Currency | SepoliaETH                                                        |
+| Explorer | https://eth-sepolia.blockscout.com                                |
+| Faucet   | https://cloud.google.com/application/web3/faucet/ethereum/sepolia |
 
-In Remix IDE, with the contract loaded:
+**Why Sepolia?** The subject allows any blockchain that supports NFTs and cites ERC-721 on Ethereum as an example. I chose Ethereum Sepolia because I already used it for another project, it has excellent documentation, supported faucets and explorers, and it fully supports the ERC-721 standard without needing an extra BEP-721 wrapper.
 
-1. Connect Remix to MetaMask using **Injected Provider** on the Sepolia network.
-2. Expand the deployed `Campuses` contract in the **Deployed Contracts** section.
-3. Click **owner** (from `Ownable`):
-   - ✅ Expected: The deployer's address is returned. This proves the contract has an owner.
-4. Click **supportsInterface** with interface ID `0x80ac58cd` (ERC-721):
-   - ✅ Expected: `true`. This proves the contract implements the ERC-721 standard.
+## Key Design Decisions
 
-## 3. Demonstrate Token 0 (On-Chain Bonus NFT)
+### Why ERC-721?
 
-1. Call **ownerOf** with token ID `0`:
-   - ✅ Expected: The recipient's address is returned. Proves the token was minted.
-2. Call **tokenURI** with token ID `0`:
-   - ✅ Expected: A `data:application/json;base64,...` string is returned.
-3. Decode the base64 string (paste into any base64 decoder or browser console):
-   - ✅ Expected: JSON containing `"name":"42 Campuses World"`, an embedded `data:image/png;base64,...` image, and attributes with `"Artist":"croy"`.
-4. This demonstrates the **bonus** — fully on-chain inscription with no IPFS dependency.
+The subject specifies we must respect the standard of the chosen blockchain. ERC-721 is the official Ethereum standard for Non-Fungible Tokens. It provides `ownerOf`, `transferFrom`, and `safeTransferFrom` for interoperability with wallets and explorers.
 
-## 4. Demonstrate Token 1+ (IPFS Campus NFTs)
+### Why ERC721URIStorage?
 
-1. Call **ownerOf** with token ID `1`:
-   - ✅ Expected: The recipient's address is returned.
-2. Call **tokenURI** with token ID `1`:
-   - ✅ Expected: An `ipfs://...` string is returned.
-3. Open that IPFS URI in a browser via a gateway (e.g., `https://gateway.pinata.cloud/ipfs/<CID>` or via [Pinata Files](https://app.pinata.cloud/ipfs/files)):
-   - ✅ Expected: The `lyon.json` content appears, containing the artist login, the image URI, and the number 42.
+The base `ERC721` contract only supports a global `_baseURI()`. Since each campus NFT has unique metadata on IPFS, we need per-token URIs. `ERC721URIStorage` provides `_setTokenURI(tokenId, uri)`.
 
-## 5. Demonstrate the NFT Image
+### Why OpenZeppelin?
 
-1. Take the `image` field from the metadata.
-2. Open it in a browser via an IPFS gateway or decode the base64 data URI for token 0.
-3. ✅ Expected: The image is displayed and clearly contains the number **42**.
+OpenZeppelin's contracts are industry-standard, audited implementations. Using them avoids common vulnerabilities (reentrancy, overflows, access control bugs) and ensures ERC-721 compliance.
 
-## 6. Verify the Metadata Requirements
+### Why Ownable (onlyOwner)?
 
-Check the metadata:
-- ✅ The `name` field includes `"42"` and a title.
-- ✅ The `attributes` include an `"Artist"` trait whose `value` is `croy`.
+The subject asks to "think about all aspects of security such as ownership or privileges." By using `onlyOwner` on both `safeMint` and `mintOnChain`, only the deployer can mint. This prevents unauthorized minting.
 
-## 7. Check Repository Structure
+### Why IPFS for campus NFTs?
 
-Run the following in the root of the repository:
+The subject requires the NFT image to be "stored using distributed registry technology." IPFS provides content-addressed, decentralized storage. We use [Pinata](https://app.pinata.cloud/ipfs/files) for reliable pinning.
 
-```
-ls -la
-```
+### Why on-chain for Token 0?
 
-Expected structure (as defined by the subject):
+This implements the bonus "NFT Inscriptions" requirement. Token 0 stores both its image and metadata directly in the smart contract as base64-encoded strings. This achieves true immutability (no external dependency), permanent availability (as long as the blockchain exists), and demonstrates advanced Solidity techniques.
 
-```
-.
-├── README.md
-├── code/
-├── deployment/
-├── mint/
-├── documentation/
-├── subject.txt
-└── tokenizart.en.subject.pdf
-```
+### Why Remix IDE?
 
-## 8. Code Review Checklist
+Remix is a browser-based IDE requiring no local setup. It integrates directly with MetaMask and provides a straightforward interface for compiling, deploying, and interacting with smart contracts on Sepolia.
 
-- ✅ The contract uses **OpenZeppelin** libraries (not written from scratch).
-- ✅ The contract inherits **ERC721** and **ERC721URIStorage**.
-- ✅ The contract uses **Ownable** for access control.
-- ✅ The code includes **NatSpec** comments (`/// @title`, `/// @notice`, etc.).
-- ✅ Variable and function names are readable and explicit.
-- ✅ The contract includes a **bonus** on-chain NFT implementation.
+## Security & Ownership
+
+### Access Control
+
+The contract uses OpenZeppelin's `Ownable` to restrict minting functions to the owner:
+- **Who is the owner?** The address passed as `initialOwner` during deployment.
+- **Transfer ownership?** The owner can call `transferOwnership(newOwner)`.
+- **Lost owner key?** Ownership is permanently locked — no one will be able to mint new tokens. This is an intentional trade-off: security over recoverability.
+
+### Reentrancy Protection
+
+`safeMint` and `mintOnChain` use OpenZeppelin's `_safeMint`, which follows checks-effects-interactions and guards against reentrancy from malicious receiver contracts.
+
+### Metadata Integrity
+
+- The `tokenURI` for IPFS tokens is set once during minting and cannot be changed.
+- The `tokenURI` for the on-chain token is generated deterministically from an immutable pure function.
+- The `image` field for IPFS tokens points to IPFS (content-addressed). As long as at least one IPFS node pins the data, the image cannot be altered.
+
+### On-Chain Token Immutability
+
+Token 0 is the most secure NFT in the collection:
+- The PNG image is embedded as a base64 string in the contract bytecode.
+- The metadata JSON is built on-the-fly by a `pure` function.
+- There is no external storage dependency. Even if IPFS disappears, token 0 remains fully functional and displayable.
+
+### Risk Mitigations
+
+| Risk                           | Mitigation                                                                       |
+| ------------------------------ | -------------------------------------------------------------------------------- |
+| Owner minting unlimited tokens | Subject does not require a supply cap; `currentTokenId()` provides transparency. |
+| IPFS data going offline        | Use Pinata pinning service to keep data pinned. Token 0 is immune to this.       |
+| Front-running on mint          | Not applicable — only owner can mint.                                            |
+| Contract not verified          | Always verify source on Blockscout Sepolia after deployment.                     |
