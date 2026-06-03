@@ -1,15 +1,14 @@
 # Sample IPFS URIs
 
-These are example metadata URIs for the campus NFTs. Upload your own images and metadata to [Pinata](https://app.pinata.cloud/ipfs/files) and replace the CIDs below.
+These are the actual metadata URIs for the campus NFTs in this collection.
 
 ## 42 Lyon Campus
 
-Metadata JSON:
-```
-ipfs://bafybeidjupqiq3asi57zxtjbzopyrxi2aingk5hrdlht4x463o63h77afe
-```
+- **Image CID**: `bafybeidjupqiq3asi57zxtjbzopyrxi2aingk5hrdlht4x463o63h77afe`
+- **Metadata CID**: `bafkreiftiog32p4v2y4w5ujzvji3ntlhypgr2gvbuh4qvlul554kuqo7hu`
 
-The metadata file (`lyon.json`) contains:
+Metadata URI: `ipfs://bafkreiftiog32p4v2y4w5ujzvji3ntlhypgr2gvbuh4qvlul554kuqo7hu`
+
 ```json
 {
   "name": "42 Lyon Campus",
@@ -24,17 +23,16 @@ The metadata file (`lyon.json`) contains:
 
 ## 42 Marseille Campus
 
-Metadata JSON:
-```
-ipfs://<YOUR_MARSEILLE_METADATA_CID>
-```
+- **Image CID**: `bafybeictdh35stsifhwfosylpsnbosj5zx6kkxn7c65limyz2gqxe3oz4q`
+- **Metadata CID**: `bafkreid3krv65okjaisy3ruudvsdlrs2dk6xxmi4rfsbj5kilavvhimfja`
 
-Example structure:
+Metadata URI: `ipfs://bafkreid3krv65okjaisy3ruudvsdlrs2dk6xxmi4rfsbj5kilavvhimfja`
+
 ```json
 {
   "name": "42 Marseille Campus",
   "description": "An NFT representing the 42 Marseille campus.",
-  "image": "ipfs://<YOUR_MARSEILLE_IMAGE_CID>",
+  "image": "ipfs://bafybeictdh35stsifhwfosylpsnbosj5zx6kkxn7c65limyz2gqxe3oz4q",
   "attributes": [
     { "trait_type": "Artist", "value": "croy" },
     { "trait_type": "Campus", "value": "Marseille" }
@@ -48,5 +46,3 @@ If your browser does not support `ipfs://` protocol, use Pinata's public gateway
 ```
 https://gateway.pinata.cloud/ipfs/<CID>
 ```
-
-Or access directly via [Pinata Files](https://app.pinata.cloud/ipfs/files).
