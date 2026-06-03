@@ -35,9 +35,11 @@ The subject requirements can be found in `subject.txt` (also originally availabl
 | **Language**     | Solidity               |
 | **Libraries**    | OpenZeppelin Contracts |
 | **Standard**     | ERC-721                |
-| **Target chain** | Ethereum Sepolia       |
+| **Target chain** | Ethereum Sepolia (testnet) |
 | **Storage**      | IPFS (via [Pinata](https://app.pinata.cloud/ipfs/files)) |
 | **Bonus**        | On-chain inscription (Token 0) |
+
+**Why Sepolia?** The subject allows any blockchain that supports NFTs and cites ERC-721 on Ethereum as an example. I chose Ethereum Sepolia because I already used it for another project, it has excellent documentation, supported faucets and explorers, and it fully supports the ERC-721 standard without needing an extra BEP-721 wrapper.
 
 ## Structure
 
@@ -45,7 +47,7 @@ The subject requirements can be found in `subject.txt` (also originally availabl
 .
 ├── code/                          Smart contract source code
 ├── deployment/                    Deployment guide (Remix, Sepolia)
-├── documentation/                 Design decisions, security, evaluation, IPFS guide
+├── documentation/                 Architecture, evaluation guide, overview checklist
 ├── mint/                          Metadata templates, minting steps, proof of ownership
 ```
 
@@ -69,23 +71,16 @@ The subject requirements can be found in `subject.txt` (also originally availabl
 ## Documentation
 
 - [Overview](documentation/overview.md) — Mandatory checklist and bonus status.
-- [Design Decisions](documentation/design-decisions.md) — Why ERC-721, OpenZeppelin, IPFS, Remix, etc.
-- [Architecture Overview](documentation/architecture.md) — Smart contract structure, on-chain vs IPFS tokens.
-- [Metadata Specification](documentation/metadata.md) — Name format, artist, traits, JSON examples.
-- [IPFS & Storage](documentation/ipfs.md) — How image and metadata are stored, URI formats.
-- [IPFS Setup Guide](documentation/ipfs-setup.md) — Step-by-step to upload image & metadata to IPFS via [Pinata](https://app.pinata.cloud/ipfs/files).
-- [Security Considerations](documentation/security.md) — Ownership, access control, and risk mitigations.
-- [Evaluation Guide](documentation/evaluation.md) — Walkthrough for peer-evaluation.
-- [Defense Notes](documentation/defense-notes.md) — 1-minute explanation and exact demo order.
+- [Architecture](documentation/architecture.md) — Contract design, metadata format, IPFS storage flow.
+- [Evaluation Guide](documentation/evaluation.md) — Design decisions, security, network info, exact demo steps.
 
 ## Deployed Contracts (testnet)
 
-- **Network:** Ethereum Sepolia testnet
-
+- **Network:** Ethereum Sepolia testnet (Chain ID 11155111)
 - **TokenizeArt Contract**
-  - Address: `TBD`
-  - Explorer: *[TBD]*
-  - Owner / Minted Token ID: `TBD`
+  - Address: `0x0bB511ed00719F0Cd965da33C8fD99ebbcC5404c`
+  - Explorer: [Blockscout Sepolia](https://eth-sepolia.blockscout.com/address/0x0bB511ed00719F0Cd965da33C8fD99ebbcC5404c)
+  - Owner / Minted Token IDs: 0 (on-chain world), 1 (Lyon), 2 (Marseille)
 
 ## License
 
