@@ -1,0 +1,15 @@
+{
+  "name": "42 Marseille",
+  "description": "An NFT representing the 42 Marseille campus.",
+  "image": "ipfs://bafybeictdh35stsifhwfosylpsnbosj5zx6kkxn7c65limyz2gqxe3oz4q",
+  "attributes": [
+    {
+      "trait_type": "Artist",
+      "value": "croy"
+    },
+    {
+      "trait_type": "Campus",
+      "value": "Marseille"
+    }
+  ]
+}
