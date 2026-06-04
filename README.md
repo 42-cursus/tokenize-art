@@ -15,14 +15,14 @@
 This repository contains my implementation of the 42 "TokenizeArt" project. The goal is to deploy an ERC-721 compliant smart contract and mint a unique NFT. The NFT must include the number 42 and the image must be stored using a distributed registry like IPFS.
 
 The collection represents the world of 42 campuses:
+
 - **Token 0**: "42 Campuses World" — a fully on-chain global NFT (bonus for on-chain inscription)
 - **Token 1+**: Individual campus NFTs (Lyon, Marseille, ...) with metadata on IPFS
 
 The artist name is `croy` (my 42 login) as required by the subject.
 
-The subject requirements can be found in `subject.txt` (also originally available as `tokenizart.en.subject.pdf`).
-
 **Project deliverables (per subject):**
+
 - Smart contract code in `code/`
 - Deployment instructions in `deployment/`
 - Minting files in `mint/`
@@ -30,14 +30,14 @@ The subject requirements can be found in `subject.txt` (also originally availabl
 
 ## Tech Stack
 
-| Component        | Technology             |
-| ---------------- | ---------------------- |
-| **Language**     | Solidity               |
-| **Libraries**    | OpenZeppelin Contracts |
-| **Standard**     | ERC-721                |
-| **Target chain** | Ethereum Sepolia (testnet) |
+| Component        | Technology                                               |
+| ---------------- | -------------------------------------------------------- |
+| **Language**     | Solidity                                                 |
+| **Libraries**    | OpenZeppelin Contracts                                   |
+| **Standard**     | ERC-721                                                  |
+| **Target chain** | Ethereum Sepolia (testnet)                               |
 | **Storage**      | IPFS (via [Pinata](https://app.pinata.cloud/ipfs/files)) |
-| **Bonus**        | On-chain inscription (Token 0) |
+| **Bonus**        | On-chain inscription (Token 0)                           |
 
 **Why Sepolia?** The subject allows any blockchain that supports NFTs and cites ERC-721 on Ethereum as an example. I chose Ethereum Sepolia because I already used it for another project, it has excellent documentation, supported faucets and explorers, and it fully supports the ERC-721 standard without needing an extra BEP-721 wrapper.
 

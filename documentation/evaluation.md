@@ -51,6 +51,7 @@ Remix is a browser-based IDE requiring no local setup. It integrates directly wi
 ### Access Control
 
 The contract uses OpenZeppelin's `Ownable` to restrict minting functions to the owner:
+
 - **Who is the owner?** The address passed as `initialOwner` during deployment.
 - **Transfer ownership?** The owner can call `transferOwnership(newOwner)`.
 - **Lost owner key?** Ownership is permanently locked — no one will be able to mint new tokens. This is an intentional trade-off: security over recoverability.
@@ -68,6 +69,7 @@ The contract uses OpenZeppelin's `Ownable` to restrict minting functions to the 
 ### On-Chain Token Immutability
 
 Token 0 is the most secure NFT in the collection:
+
 - The PNG image is embedded as a base64 string in the contract bytecode.
 - The metadata JSON is built on-the-fly by a `pure` function.
 - There is no external storage dependency. Even if IPFS disappears, token 0 remains fully functional and displayable.

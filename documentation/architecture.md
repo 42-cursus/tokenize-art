@@ -18,7 +18,6 @@
 
 - **Access Control**: Both mint functions use `onlyOwner`. The owner is set via constructor `initialOwner`.
 
-
 ```mermaid
 flowchart LR
     subgraph OnChain [On-Chain]
@@ -50,10 +49,12 @@ flowchart LR
 ### Name Format
 
 All NFT names follow this pattern:
+
 - Token 0: `42 Campuses World`
 - Token 1+: `42 <City> Campus`
 
 Examples:
+
 - `42 Lyon Campus`
 - `42 Marseille Campus`
 
@@ -86,6 +87,7 @@ Generated entirely inside the contract by `_onchainTokenURI()`:
 ```
 
 The contract returns this as a base64-encoded data URI:
+
 ```xml
 data:application/json;base64,<base64-encoded-json>
 ```
@@ -109,6 +111,7 @@ Stored on IPFS and referenced by `tokenURI`:
 ```
 
 The contract stores the metadata URI:
+
 ```xml
 ipfs://<metadata-cid>
 ```
@@ -118,11 +121,13 @@ ipfs://<metadata-cid>
 ### Where image and metadata are stored
 
 **Token 0 — On-Chain**
+
 - Image: Embedded in contract as base64-encoded PNG string
 - Metadata: Built dynamically by `_onchainTokenURI()` as base64-encoded JSON
 - No external storage dependency
 
 **Token 1+ — IPFS**
+
 - Image: Uploaded to IPFS via [Pinata](https://app.pinata.cloud/ipfs/files)
 - Metadata: JSON file uploaded to IPFS via Pinata
 - URI format: `ipfs://<metadata-cid>`
@@ -133,6 +138,7 @@ ipfs://<metadata-cid>
 - **Metadata CID**: Identifies the JSON file. Used as the `tokenURI` in the smart contract.
 
 Example flow:
+
 ```
 1. Upload 42-lyon.png → get IMAGE_CID = bafybeidjupqiq3asi57zxtjbzopyrxi2aingk5hrdlht4x463o63h77afe
 2. Create lyon.json with "image": "ipfs://<IMAGE_CID>"

@@ -43,6 +43,7 @@ Metadata URI: `ipfs://bafkreid3krv65okjaisy3ruudvsdlrs2dk6xxmi4rfsbj5kilavvhimfj
 ## Pinata Gateway
 
 If your browser does not support `ipfs://` protocol, use Pinata's public gateway:
+
 ```
 https://gateway.pinata.cloud/ipfs/<CID>
 ```

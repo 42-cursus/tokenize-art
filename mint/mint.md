@@ -3,6 +3,7 @@
 ## Overview
 
 This contract supports two types of mints:
+
 1. **On-chain NFT** (token 0): Fully embedded in the contract. Can only be minted once.
 2. **IPFS-backed NFTs** (token 1+): Metadata stored on IPFS via [Pinata](https://app.pinata.cloud/ipfs/files).
 
@@ -35,11 +36,11 @@ Function: `safeMint(address to, string memory uri)`
 7. Click **Transact** and confirm in MetaMask.
 
 Expected result:
+
 - Token ID increments from 1, 2, 3...
 - Event `NFTMinted(tokenId, <your-address>, uri)` is emitted.
 - `ownerOf(tokenId)` returns your address.
 - `tokenURI(tokenId)` returns the IPFS URI you provided.
-
 
 ## Step 2 — Mint the On-Chain World NFT
 
@@ -51,11 +52,11 @@ Function: `mintOnChain(address to)`
 4. Click **Transact** and confirm in MetaMask.
 
 Expected result:
+
 - Token ID `0` is minted.
 - Event `OnChainNFTMinted(0, <your-address>)` is emitted.
 - `ownerOf(0)` returns your address.
 - `tokenURI(0)` returns a `data:application/json;base64,...` URI containing the on-chain metadata and image.
-
 
 ## Token ID Map
 
